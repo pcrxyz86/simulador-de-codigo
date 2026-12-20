@@ -15,6 +15,7 @@
       --accent: #38bdf8;
       --accent-hover: #0ea5e9;
       --danger: #ef4444;
+      --success: #10b981;
     }
 
     * {
@@ -37,16 +38,16 @@
     header {
       background-color: var(--bg-panel);
       border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 8px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -58,17 +59,17 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     button {
       background-color: var(--bg-dark);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 500;
       transition: all 0.2s ease;
     }
@@ -90,6 +91,11 @@
       color: #fff;
     }
 
+    button.save-btn:hover {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
     button.active {
       background-color: #1e3a5f;
       border-color: var(--accent);
@@ -102,13 +108,14 @@
     }
 
     label.toggle-auto {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
       user-select: none;
+      margin-right: 4px;
     }
 
     /* Área Principal (Dividida) */
@@ -132,6 +139,13 @@
       display: flex;
       background-color: var(--bg-panel);
       border-bottom: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 10px;
+    }
+
+    .tabs-list {
+      display: flex;
     }
 
     .tab-btn {
@@ -140,8 +154,9 @@
       border-bottom: 2px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      padding: 10px 18px;
+      padding: 9px 16px;
       font-weight: 600;
+      font-size: 0.82rem;
     }
 
     .tab-btn:hover {
@@ -155,31 +170,77 @@
       background-color: var(--bg-editor);
     }
 
+    .save-status {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Área do Editor com Camada Colorida */
     .editor-container {
       flex: 1;
       position: relative;
-      display: flex;
+      overflow: hidden;
     }
 
-    textarea {
+    .code-layer {
+      position: absolute;
+      inset: 0;
+      display: none;
+    }
+
+    .code-layer.active {
+      display: block;
+    }
+
+    .code-highlight,
+    .code-input {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      background-color: var(--bg-editor);
-      color: #e2e8f0;
+      padding: 16px;
+      margin: 0;
       border: none;
       outline: none;
-      resize: none;
-      padding: 16px;
       font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
       font-size: 14px;
       line-height: 1.6;
       tab-size: 2;
-      display: none;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      overflow: auto;
     }
 
-    textarea.active {
-      display: block;
+    .code-highlight {
+      background-color: var(--bg-editor);
+      color: #e2e8f0;
+      pointer-events: none;
+      z-index: 1;
     }
+
+    .code-input {
+      background: transparent;
+      color: transparent;
+      caret-color: #f8fafc;
+      resize: none;
+      z-index: 2;
+    }
+
+    .code-input::selection {
+      background: rgba(56, 189, 248, 0.3);
+      color: transparent;
+    }
+
+    /* Cores da Sintaxe */
+    .tok-tag { color: #f472b6; }
+    .tok-attr { color: #38bdf8; }
+    .tok-str { color: #a3e635; }
+    .tok-comment { color: #64748b; font-style: italic; }
+    .tok-prop { color: #38bdf8; }
+    .tok-val { color: #fbbf24; }
+    .tok-kw { color: #c084fc; font-weight: 600; }
+    .tok-num { color: #fb923c; }
+    .tok-punct { color: #94a3b8; }
 
     /* Lado da Prévia (Visualização) */
     .preview-pane {
@@ -201,7 +262,7 @@
     }
 
     .preview-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -214,8 +275,8 @@
     }
 
     .viewport-buttons button {
-      padding: 4px 8px;
-      font-size: 0.78rem;
+      padding: 3px 8px;
+      font-size: 0.75rem;
     }
 
     .iframe-wrapper {
@@ -246,11 +307,11 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background-color: #10b981;
+      background-color: var(--success);
       color: #fff;
       padding: 10px 16px;
       border-radius: 6px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       opacity: 0;
       transform: translateY(10px);
@@ -290,7 +351,7 @@
 
   <header>
     <div class="brand">
-      <span>&lt;/&gt;</span> Simulador HTML em Tempo Real
+      <span>&lt;/&gt;</span> Simulador HTML
     </div>
     <div class="toolbar-group">
       <label class="toggle-auto">
@@ -298,7 +359,9 @@
         Tempo real
       </label>
       <button id="runBtn" class="primary">Executar</button>
-      <button id="copyBtn">Copiar Tudo</button>
+      <button id="copyBtn">Copiar</button>
+      <button id="saveHtmlBtn" class="save-btn">Salvar .html</button>
+      <button id="saveTxtBtn" class="save-btn">Salvar .txt</button>
       <button id="resetBtn">Exemplo</button>
       <button id="clearBtn" class="danger">Limpar</button>
     </div>
@@ -308,14 +371,32 @@
     <!-- Painel do Editor -->
     <section class="editor-pane">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="html">HTML</button>
-        <button class="tab-btn" data-tab="css">CSS</button>
-        <button class="tab-btn" data-tab="js">JS</button>
+        <div class="tabs-list">
+          <button class="tab-btn active" data-tab="html">HTML</button>
+          <button class="tab-btn" data-tab="css">CSS</button>
+          <button class="tab-btn" data-tab="js">JS</button>
+        </div>
+        <span class="save-status" id="saveStatus">Salvo localmente</span>
       </div>
+
       <div class="editor-container">
-        <textarea id="htmlCode" class="active" spellcheck="false" placeholder="Escreva seu HTML aqui..."></textarea>
-        <textarea id="cssCode" spellcheck="false" placeholder="Escreva seu CSS aqui..."></textarea>
-        <textarea id="jsCode" spellcheck="false" placeholder="Escreva seu JavaScript aqui..."></textarea>
+        <!-- Camada HTML -->
+        <div class="code-layer active" id="layer-html">
+          <pre class="code-highlight" aria-hidden="true"><code id="hl-html"></code></pre>
+          <textarea class="code-input" id="htmlCode" spellcheck="false" placeholder="Escreva seu HTML aqui..."></textarea>
+        </div>
+
+        <!-- Camada CSS -->
+        <div class="code-layer" id="layer-css">
+          <pre class="code-highlight" aria-hidden="true"><code id="hl-css"></code></pre>
+          <textarea class="code-input" id="cssCode" spellcheck="false" placeholder="Escreva seu CSS aqui..."></textarea>
+        </div>
+
+        <!-- Camada JS -->
+        <div class="code-layer" id="layer-js">
+          <pre class="code-highlight" aria-hidden="true"><code id="hl-js"></code></pre>
+          <textarea class="code-input" id="jsCode" spellcheck="false" placeholder="Escreva seu JavaScript aqui..."></textarea>
+        </div>
       </div>
     </section>
 
@@ -335,21 +416,29 @@
     </section>
   </main>
 
-  <div class="toast" id="toast">Código copiado com sucesso!</div>
+  <div class="toast" id="toast">Pronto!</div>
 
   <script>
     const htmlInput = document.getElementById('htmlCode');
     const cssInput = document.getElementById('cssCode');
     const jsInput = document.getElementById('jsCode');
+
+    const hlHtml = document.getElementById('hl-html');
+    const hlCss = document.getElementById('hl-css');
+    const hlJs = document.getElementById('hl-js');
+
     const previewFrame = document.getElementById('previewFrame');
     const iframeWrapper = document.getElementById('iframeWrapper');
     const autoRun = document.getElementById('autoRun');
+    const saveStatus = document.getElementById('saveStatus');
     const toast = document.getElementById('toast');
+
+    const STORAGE_KEY = 'simulador_html_codigo_v1';
 
     // Código inicial de exemplo
     const defaultHTML = `<div class="card">
   <h1>Olá, Desenvolvedor!</h1>
-  <p>Edite o HTML, CSS ou JS ao lado para ver o resultado aqui em tempo real.</p>
+  <p>Agora o editor tem cores no código e botões para salvar em HTML ou TXT.</p>
   <button id="btnTeste">Clique aqui</button>
   <p id="contador">Cliques: 0</p>
 </div>`;
@@ -402,6 +491,62 @@ if (btn && contador) {
   });
 }`;
 
+    // Escapa caracteres HTML para exibição segura no destaque
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // Destaque de sintaxe simples para HTML
+    function highlightHTML(code) {
+      let escaped = escapeHtml(code);
+      return escaped
+        .replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="tok-comment">$1</span>')
+        .replace(/(&lt;\/?)([a-zA-Z0-9-]+)([\s\S]*?)(\/?&gt;)/g, (match, open, tag, attrs, close) => {
+          const coloredAttrs = attrs.replace(
+            /([a-zA-Z-:]+)(=)(&quot;.*?&quot;|".*?"|'.*?')/g,
+            '<span class="tok-attr">$1</span><span class="tok-punct">$2</span><span class="tok-str">$3</span>'
+          );
+          return `<span class="tok-punct">${open}</span><span class="tok-tag">${tag}</span>${coloredAttrs}<span class="tok-punct">${close}</span>`;
+        });
+    }
+
+    // Destaque de sintaxe simples para CSS
+    function highlightCSS(code) {
+      let escaped = escapeHtml(code);
+      return escaped
+        .replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="tok-comment">$1</span>')
+        .replace(/([a-zA-Z-]+)(\s*:)/g, '<span class="tok-prop">$1</span><span class="tok-punct">$2</span>')
+        .replace(/(:\s*)([^;\n{}]+)(;?)/g, '$1<span class="tok-val">$2</span><span class="tok-punct">$3</span>')
+        .replace(/([{}])/g, '<span class="tok-punct">$1</span>');
+    }
+
+    // Destaque de sintaxe simples para JavaScript
+    function highlightJS(code) {
+      let escaped = escapeHtml(code);
+      return escaped
+        .replace(/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)/g, '<span class="tok-comment">$1</span>')
+        .replace(/('.*?'|".*?"|`[\s\S]*?`)/g, '<span class="tok-str">$1</span>')
+        .replace(/\b(const|let|var|function|return|if|else|for|while|switch|case|break|new|try|catch|true|false|null|undefined|async|await)\b/g, '<span class="tok-kw">$1</span>')
+        .replace(/\b(\d+(\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
+    }
+
+    // Atualiza as cores de todas as abas
+    function updateHighlight() {
+      hlHtml.innerHTML = highlightHTML(htmlInput.value) + '\n';
+      hlCss.innerHTML = highlightCSS(cssInput.value) + '\n';
+      hlJs.innerHTML = highlightJS(jsInput.value) + '\n';
+    }
+
+    // Sincroniza rolagem entre textarea e camada colorida
+    function syncScroll(textarea, highlightEl) {
+      const pre = highlightEl.parentElement;
+      pre.scrollTop = textarea.scrollTop;
+      pre.scrollLeft = textarea.scrollLeft;
+    }
+
     // Monta o documento HTML completo
     function buildFullDocument() {
       return `<!DOCTYPE html>
@@ -427,14 +572,61 @@ ${jsInput.value}
       previewFrame.srcdoc = buildFullDocument();
     }
 
+    // Salva automaticamente no navegador
+    function saveToLocalStorage() {
+      try {
+        const data = {
+          html: htmlInput.value,
+          css: cssInput.value,
+          js: jsInput.value
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        saveStatus.textContent = 'Salvo automaticamente';
+      } catch {
+        saveStatus.textContent = 'Sem armazenamento local';
+      }
+    }
+
+    // Carrega o último código salvo ou o exemplo
+    function loadInitialCode() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const data = JSON.parse(saved);
+          htmlInput.value = data.html ?? defaultHTML;
+          cssInput.value = data.css ?? defaultCSS;
+          jsInput.value = data.js ?? defaultJS;
+          return;
+        }
+      } catch {}
+      htmlInput.value = defaultHTML;
+      cssInput.value = defaultCSS;
+      jsInput.value = defaultJS;
+    }
+
+    // Função para baixar arquivo (.html ou .txt)
+    function downloadFile(filename, mimeType) {
+      const content = buildFullDocument();
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Arquivo ${filename} baixado!`);
+    }
+
     // Troca de abas (HTML / CSS / JS)
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('textarea').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.code-layer').forEach(l => l.classList.remove('active'));
 
         btn.classList.add('active');
-        document.getElementById(btn.dataset.tab + 'Code').classList.add('active');
+        document.getElementById('layer-' + btn.dataset.tab).classList.add('active');
       });
     });
 
@@ -454,24 +646,36 @@ ${jsInput.value}
       });
     });
 
-    // Atualização automática com debounce leve para manter performance
+    // Eventos dos editores
     let timeout;
-    [htmlInput, cssInput, jsInput].forEach(editor => {
-      editor.addEventListener('input', () => {
+    const editors = [
+      { input: htmlInput, hl: hlHtml },
+      { input: cssInput, hl: hlCss },
+      { input: jsInput, hl: hlJs }
+    ];
+
+    editors.forEach(({ input, hl }) => {
+      input.addEventListener('input', () => {
+        updateHighlight();
+        saveToLocalStorage();
         if (autoRun.checked) {
           clearTimeout(timeout);
           timeout = setTimeout(updatePreview, 150);
         }
       });
 
-      // Permite usar a tecla Tab para indentar código
-      editor.addEventListener('keydown', (e) => {
+      input.addEventListener('scroll', () => syncScroll(input, hl));
+
+      // Permite usar a tecla Tab para indentar
+      input.addEventListener('keydown', (e) => {
         if (e.key === 'Tab') {
           e.preventDefault();
-          const start = editor.selectionStart;
-          const end = editor.selectionEnd;
-          editor.value = editor.value.substring(0, start) + '  ' + editor.value.substring(end);
-          editor.selectionStart = editor.selectionEnd = start + 2;
+          const start = input.selectionStart;
+          const end = input.selectionEnd;
+          input.value = input.value.substring(0, start) + '  ' + input.value.substring(end);
+          input.selectionStart = input.selectionEnd = start + 2;
+          updateHighlight();
+          saveToLocalStorage();
         }
       });
     });
@@ -487,19 +691,28 @@ ${jsInput.value}
     document.getElementById('runBtn').addEventListener('click', updatePreview);
 
     document.getElementById('copyBtn').addEventListener('click', async () => {
-      const fullCode = buildFullDocument();
       try {
-        await navigator.clipboard.writeText(fullCode);
+        await navigator.clipboard.writeText(buildFullDocument());
         showToast('Código completo copiado!');
       } catch {
         showToast('Erro ao copiar. Selecione manualmente.');
       }
     });
 
+    document.getElementById('saveHtmlBtn').addEventListener('click', () => {
+      downloadFile('projeto.html', 'text/html;charset=utf-8');
+    });
+
+    document.getElementById('saveTxtBtn').addEventListener('click', () => {
+      downloadFile('projeto.txt', 'text/plain;charset=utf-8');
+    });
+
     document.getElementById('resetBtn').addEventListener('click', () => {
       htmlInput.value = defaultHTML;
       cssInput.value = defaultCSS;
       jsInput.value = defaultJS;
+      updateHighlight();
+      saveToLocalStorage();
       updatePreview();
       showToast('Exemplo restaurado!');
     });
@@ -508,13 +721,14 @@ ${jsInput.value}
       htmlInput.value = '';
       cssInput.value = '';
       jsInput.value = '';
+      updateHighlight();
+      saveToLocalStorage();
       updatePreview();
     });
 
-    // Inicializa com o exemplo
-    htmlInput.value = defaultHTML;
-    cssInput.value = defaultCSS;
-    jsInput.value = defaultJS;
+    // Inicialização
+    loadInitialCode();
+    updateHighlight();
     updatePreview();
   </script>
 </body>
